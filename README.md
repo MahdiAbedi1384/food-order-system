@@ -57,12 +57,24 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
-# Running the program
+and then:
+```bash
+uv python install
+```
+
+# Running the program in demo mode
+```bash
+uv run main.py demo
+```
+or:
 ```bash
 python main.py demo
 ```
-
 # Running Tests
+```bash
+uv run main.py test
+```
+or:
 ```bash
 python main.py test
 ```
