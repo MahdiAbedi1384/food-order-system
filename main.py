@@ -1,5 +1,9 @@
+from cli.cli import CLI
+
+
 def main():
-    print("Hello from food-order-system!")
+    cli = CLI()
+    cli.run()
 
 
 if __name__ == "__main__":

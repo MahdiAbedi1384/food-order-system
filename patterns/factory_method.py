@@ -51,6 +51,9 @@ class FoodFactory(ABC):
     Abstract Creator in the Factory Method pattern.
     Subclasses decide which concrete Food to create.
     """
+    def __init__(self, name: str, price: float):
+        self.name = name
+        self.price = price
 
     @abstractmethod
     def create_food(self) -> Food:
@@ -76,9 +79,6 @@ class PizzaFactory(FoodFactory):
     Name and price are provided from outside (e.g. from menu or CLI).
     """
 
-    def __init__(self, name: str, price: float):
-        self.name = name
-        self.price = price
 
     def create_food(self) -> Food:
         return Pizza(self.name, self.price)
@@ -89,10 +89,6 @@ class BurgerFactory(FoodFactory):
     Concrete Creator for Burger objects.
     """
 
-    def __init__(self, name: str, price: float):
-        self.name = name
-        self.price = price
-
     def create_food(self) -> Food:
         return Burger(self.name, self.price)
 
@@ -101,11 +97,6 @@ class SoupFactory(FoodFactory):
     """
     Concrete Creator for Soup objects.
     """
-
-    def __init__(self, name: str, price: float):
-        self.name = name
-        self.price = price
-
     def create_food(self) -> Food:
         return Soup(self.name, self.price)
 
@@ -115,10 +106,6 @@ class SaladFactory(FoodFactory):
     Concrete Creator for Salad objects.
     """
 
-    def __init__(self, name: str, price: float):
-        self.name = name
-        self.price = price
-
     def create_food(self) -> Food:
         return Salad(self.name, self.price)
 
@@ -127,11 +114,6 @@ class OmeletFactory(FoodFactory):
     """
     Concrete Creator for Omelet objects.
     """
-
-    def __init__(self, name: str, price: float):
-        self.name = name
-        self.price = price
-
     def create_food(self) -> Food:
         return Omelet(self.name, self.price)
 
@@ -140,11 +122,6 @@ class FriedEggsFactory(FoodFactory):
     """
     Concrete Creator for FriedEggs objects.
     """
-
-    def __init__(self, name: str, price: float):
-        self.name = name
-        self.price = price
-
     def create_food(self) -> Food:
         return FriedEggs(self.name, self.price)
 
@@ -187,6 +164,9 @@ class DrinkFactory(ABC):
     """
     Abstract Creator for Drink objects.
     """
+    def __init__(self, name: str, price: float):
+        self.name = name
+        self.price = price
 
     @abstractmethod
     def create_drink(self) -> Drink:
@@ -210,11 +190,6 @@ class WaterFactory(DrinkFactory):
     """
     Concrete Creator for Water objects.
     """
-
-    def __init__(self, name: str, price: float):
-        self.name = name
-        self.price = price
-
     def create_drink(self) -> Drink:
         return Water(self.name, self.price)
 
@@ -223,11 +198,6 @@ class CoffeeFactory(DrinkFactory):
     """
     Concrete Creator for Coffee objects.
     """
-
-    def __init__(self, name: str, price: float):
-        self.name = name
-        self.price = price
-
     def create_drink(self) -> Drink:
         return Coffee(self.name, self.price)
 
@@ -236,11 +206,6 @@ class TeaFactory(DrinkFactory):
     """
     Concrete Creator for Tea objects.
     """
-
-    def __init__(self, name: str, price: float):
-        self.name = name
-        self.price = price
-
     def create_drink(self) -> Drink:
         return Tea(self.name, self.price)
 
@@ -249,11 +214,6 @@ class JuiceFactory(DrinkFactory):
     """
     Concrete Creator for Juice objects.
     """
-
-    def __init__(self, name: str, price: float):
-        self.name = name
-        self.price = price
-
     def create_drink(self) -> Drink:
         return Juice(self.name, self.price)
 
@@ -287,6 +247,9 @@ class DessertFactory(ABC):
     """
     Abstract Creator for Dessert objects.
     """
+    def __init__(self, name: str, price: float):
+        self.name = name
+        self.price = price
 
     @abstractmethod
     def create_dessert(self) -> Dessert:
@@ -310,11 +273,6 @@ class CakeFactory(DessertFactory):
     """
     Concrete Creator for Cake objects.
     """
-
-    def __init__(self, name: str, price: float):
-        self.name = name
-        self.price = price
-
     def create_dessert(self) -> Dessert:
         return Cake(self.name, self.price)
 
@@ -323,10 +281,6 @@ class JellyFactory(DessertFactory):
     """
     Concrete Creator for Jelly objects.
     """
-
-    def __init__(self, name: str, price: float):
-        self.name = name
-        self.price = price
 
     def create_dessert(self) -> Dessert:
         return Jelly(self.name, self.price)
